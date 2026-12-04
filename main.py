@@ -6,6 +6,7 @@ deterministic, no network access.
 """
 
 import os
+import sys
 
 STORY = (
     "Di ujung pasar malam, ada kios tanpa nama yang menjual kemarin dalam "
@@ -33,6 +34,8 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(STORY)
+    # Local sanity log: the gate counts characters, so show the count.
+    print(f"story: {len(STORY)} characters (cap 1000)", file=sys.stderr)
 
 
 if __name__ == "__main__":
